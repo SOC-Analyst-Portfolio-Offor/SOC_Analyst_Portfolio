@@ -1,0 +1,17 @@
+ TryHackMe: Phishing Analysis Fundamentals
+
+Room Link: [Phishing Analysis Fundamentals](https://tryhackme.com)  
+Focus: Email Header Analysis, Phishing Triage, Indicator Defanging
+
+Key Takeaways
+
+Email Anatomy & Headers:** Learned how SMTP routing works and how to inspect raw `.eml` message sources to separate spoofed display names from true sender metadata (`From`, `Return-Path`, `Reply-To`, `X-Originating-IP`, and `Received` chains).
+Email Authentication Protocols: Understood how SPF, DKIM, and DMARC verify sender legitimacy and how to read the `Authentication-Results` header to spot spoofing or unauthorized relays.
+Social Engineering Red Flags: Identified common phishing lures including false urgency, generic greetings, brand impersonation (display-name spoofing), mismatched hyperlinks, and suspicious attachments.
+Safe IOC Handling: Practiced extracting Indicators of Compromise (sender domains, originating IPs, malicious URLs) and defanging them (e.g., `hxxp://`, `[.]`) using **CyberChef** before documenting or sharing intelligence.
+
+
+Tools & Techniques Used
+Email Source Inspection (`Ctrl+U` / CLI `grep`):** Extracted key routing and authentication headers from `.eml` samples.
+CyberChef:** Defanged malicious URLs and IP addresses (`Defang URL` / `Defang IP Addresses` recipes) for safe reporting.
+Header Analysis:** Traced the `Received` header chain bottom-to-top to pinpoint the true originating mail server.

@@ -1,0 +1,18 @@
+TryHackMe: Phishing Emails in Action
+
+Room Link: Phishing Emails in Action 
+**Focus:** Real-World Phishing Case Studies, HTML Source Analysis, Malicious Attachments, Credential Harvesting
+
+## Key Takeaways
+Visual & Structural Deception: Analyzed real-world phishing lures involving **Business Email Compromise (BEC)**, shipping notifications, billing alerts, and shared-document scams—identifying mismatched `From` vs. `Reply-To` addresses, generic greetings, and artificial urgency.
+HTML & Link Obfuscation: Inspected raw email HTML (`href` tags) to uncover concealed redirect destinations behind innocent-looking anchor text and defanged malicious domains (e.g., `devret[.]xyz`).
+Credential Harvesting Portals: Examined multi-brand impersonation lures (OneDrive, Adobe, Citrix) designed to funnel victims to fake login pages that capture and exfiltrate corporate credentials.
+Weaponized Attachments:** Investigated malicious attachments across multiple file types:
+PDFs: Embedded hyperlinks disguised as account-update buttons.
+Legacy Office Templates (`.dot`): Macro-enabled documents designed to execute malicious VBA scripts upon enabling content.
+Spreadsheets (`.xlsx`): Weaponized attachments leveraging exploits (such as CVE-2017-11882 / Equation Editor) to drop and execute payloads silently.
+
+Tools & Techniques Used.
+Raw Email & HTML Inspection: Audited message headers and HTML source code to extract hidden URLs and sender discrepancies.
+Static File & Metadata Triage: Examined suspicious `.pdf`, `.dot`, and `.xlsx` attachments safely without executing embedded payloads.
+IOC Defanging: Sanitized extracted domains and URLs using `[.]` and `hxxp://` notation for safe SOC documentation.
